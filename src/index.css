@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090B;
+  --color-obsidian-light: #121216;
+  --color-ivory: #F5F3EE;
+  --color-gold: #D4AF37;
+  --color-amber-gold: #E5A93C;
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #09090B;
+    color: #F5F3EE;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-panel {
+  background: rgba(18, 18, 22, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 243, 238, 0.08);
+}
+
+.glass-panel-gold {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F5F3EE 0%, #D4AF37 50%, #E5A93C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Custom subtle range slider for ProjectEstimator */
+input[type="range"].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(245, 243, 238, 0.12);
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type="range"].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #D4AF37, #E5A93C);
+  border: 2px solid #09090B;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.6);
+  cursor: pointer;
+}
